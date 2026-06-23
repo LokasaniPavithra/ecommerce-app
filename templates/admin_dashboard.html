@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Admin Panel
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/add-product" class="add-btn">
+                Add Product
+            </a>
+
+            <a href="/logout" class="logout-btn">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- Dashboard Header -->
+
+    <section class="dashboard-header">
+
+        <h1>Admin Dashboard</h1>
+
+        <p>
+            Manage Products and Orders
+        </p>
+
+    </section>
+
+    <!-- Statistics -->
+
+    <section class="stats-container">
+
+        <div class="stat-card">
+
+            <h2>{{ total_products }}</h2>
+
+            <p>Total Products</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2>{{ total_orders }}</h2>
+
+            <p>Total Orders</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2>{{ pending_orders }}</h2>
+
+            <p>Pending Orders</p>
+
+        </div>
+
+    </section>
+
+    <!-- Product Table -->
+
+    <section class="products-section">
+
+        <h2>Product Management</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Image</th>
+
+                        <th>Name</th>
+
+                        <th>Price</th>
+
+                        <th>Stock</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for product in products %}
+
+                    <tr>
+
+                        <td>
+
+                            <img
+                                src="{{ product.image }}"
+                                alt="{{ product.name }}"
+                                width="80"
+                                height="80"
+                            >
+
+                        </td>
+
+                        <td>
+                            {{ product.name }}
+                        </td>
+
+                        <td>
+                            ₹{{ product.price }}
+                        </td>
+
+                        <td>
+                            {{ product.stock }}
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="/edit-product/{{ product._id }}"
+                                class="edit-btn"
+                            >
+                                Edit
+                            </a>
+
+                            <a
+                                href="/delete-product/{{ product._id }}"
+                                class="delete-btn"
+                                onclick="return confirm('Delete this product?')"
+                            >
+                                Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Orders Table -->
+
+    <section class="products-section">
+
+        <h2>Recent Orders</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Customer</th>
+
+                        <th>Amount</th>
+
+                        <th>Status</th>
+
+                        <th>Date</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for order in orders %}
+
+                    <tr>
+
+                        <td>
+                            {{ order.user_email }}
+                        </td>
+
+                        <td>
+                            ₹{{ order.total_amount }}
+                        </td>
+
+                        <td>
+                            {{ order.status }}
+                        </td>
+
+                        <td>
+                            {{ order.order_date }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | E-Shop</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            E-Shop
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/products">Products</a>
+
+            <a href="/cart">Cart</a>
+
+            <a href="/orders">Orders</a>
+
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </nav>
+
+    <!-- Cart Section -->
+
+    <section class="tasks-section">
+
+        <h1>My Shopping Cart</h1>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Product</th>
+
+                        <th>Price</th>
+
+                        <th>Quantity</th>
+
+                        <th>Total</th>
+
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in cart_items %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.product_name }}
+                        </td>
+
+                        <td>
+                            ₹{{ item.price }}
+                        </td>
+
+                        <td>
+                            {{ item.quantity }}
+                        </td>
+
+                        <td>
+                            ₹{{ item.price * item.quantity }}
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="/remove-from-cart/{{ item._id }}"
+                                class="delete-btn"
+                                onclick="return confirm('Remove this item from cart?')"
+                            >
+                                Remove
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div style="margin-top:30px; text-align:right;">
+
+            <h2>
+                Total Amount: ₹{{ total_amount }}
+            </h2>
+
+            <br>
+
+            <a
+                href="/checkout"
+                class="add-task-btn"
+                style="padding:12px 25px; text-decoration:none; color:white; border-radius:8px;"
+            >
+                Proceed to Checkout
+            </a>
+
+        </div>
+
+    </section>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

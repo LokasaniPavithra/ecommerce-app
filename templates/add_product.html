@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+
+            <h1>Add New Product</h1>
+
+            <a href="/admin-dashboard" class="back-btn">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+        <div class="form-card">
+
+            <form method="POST">
+
+                <div class="form-group">
+
+                    <label>Product Name</label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter Product Name"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Product Description</label>
+
+                    <textarea
+                        name="description"
+                        rows="5"
+                        placeholder="Enter Product Description"
+                        required
+                    ></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Price (₹)</label>
+
+                    <input
+                        type="number"
+                        name="price"
+                        placeholder="Enter Product Price"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Stock Quantity</label>
+
+                    <input
+                        type="number"
+                        name="stock"
+                        placeholder="Enter Available Stock"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Product Image URL</label>
+
+                    <input
+                        type="text"
+                        name="image"
+                        placeholder="Paste Product Image URL"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="submit-btn">
+                    Add Product
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

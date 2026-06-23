@@ -1,0 +1,143 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b
+    );
+}
+
+/* Register Container */
+
+.register-container{
+    width:100%;
+    max-width:500px;
+    padding:20px;
+}
+
+/* Register Card */
+
+.register-card{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+.register-card h1{
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.register-card p{
+    color:#64748b;
+    margin-bottom:25px;
+}
+
+/* Error Message */
+
+.error-message{
+    background:#fee2e2;
+    color:#dc2626;
+    padding:12px;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+
+/* Form */
+
+.form-group{
+    text-align:left;
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#334155;
+}
+
+.form-group input{
+    width:100%;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    outline:none;
+    transition:0.3s;
+}
+
+.form-group input:focus{
+    border-color:#22c55e;
+    box-shadow:0 0 5px rgba(34,197,94,0.4);
+}
+
+/* Register Button */
+
+.register-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    background:#22c55e;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.register-btn:hover{
+    background:#16a34a;
+}
+
+/* Links */
+
+.login-link{
+    margin-top:20px;
+}
+
+.login-link a{
+    text-decoration:none;
+    color:#2563eb;
+    font-weight:600;
+}
+
+.home-link{
+    margin-top:15px;
+}
+
+.home-link a{
+    text-decoration:none;
+    color:#64748b;
+}
+
+.home-link a:hover,
+.login-link a:hover{
+    text-decoration:underline;
+}
+
+/* Responsive */
+
+@media(max-width:550px){
+
+    .register-card{
+        padding:25px;
+    }
+
+    .register-card h1{
+        font-size:28px;
+    }
+
+}

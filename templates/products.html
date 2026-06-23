@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | E-Commerce Store</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            E-Shop
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/products">Products</a>
+
+            <a href="/cart">Cart</a>
+
+            <a href="/orders">Orders</a>
+
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </nav>
+
+    <!-- Products Section -->
+
+    <section class="products-section">
+
+        <h1>Our Products</h1>
+
+        <div class="products-container">
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                <img
+                    src="{{ product.image }}"
+                    alt="{{ product.name }}"
+                    class="product-image"
+                >
+
+                <h3>{{ product.name }}</h3>
+
+                <p class="description">
+                    {{ product.description }}
+                </p>
+
+                <p class="price">
+                    ₹{{ product.price }}
+                </p>
+
+                <p class="stock">
+                    Stock: {{ product.stock }}
+                </p>
+
+                <a
+                    href="/add-to-cart/{{ product._id }}"
+                    class="cart-btn"
+                >
+                    Add To Cart
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
